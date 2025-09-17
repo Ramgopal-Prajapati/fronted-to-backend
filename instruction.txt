@@ -1,0 +1,94 @@
+create main folder (Full-stack)
+-- open terminal and enter
+-- npm create vite@latest client (create frontend folder)
+-------- cd client
+-------- npm install
+-------- npm run dev 
+
+
+create enquiry.jsx file in src folder 
+  -- create a new component "Enquiry" and add simple message 
+  -- and call this component into main.jsx file 
+  --( remove all app.css code and make accordding to your requrdments) 
+  -- make a proper form 
+  -- make a table that store data 
+
+
+run your fronted project 
+
+===============================================================================
+
+creade another Backend(server folder )
+- cd server
+- npm init -y 
+- npm install express
+- npm install mongoose
+- npm dotenv
+
+create index.js file 
+create .env file and store database connection Url and port 
+create app folder 
+         App - controller==(web -- enquirycontroller.js (make insert logic)
+                             admin)
+             - models-- enquiry.model.js (for table schema (collection))
+             - routes== (web --  enquiryRoutes.js (for all routes)
+                         admin)
+
+
+and run the backend server
+-- nodemon index 
+-- open thunderclient and body section
+--{
+    "name":"ram",
+    "email":"ram@gmail.com",
+    "phone":"45678",
+    "message":"i am ram"
+}
+
+
+and hit the send button 
+
+========== it will create a database and enter one entry===========
+
+
+
+****** connect fronted - to - backend  *******************
+
+open fronted 
+-- cd client 
+-- npm i axios
+         
+         
+    axios
+      .post("http://localhost:3000/api/web/insert", formData)
+      .then((res) => {
+        console.log(res.data);
+
+        if (editIndex !== null) {
+          const updated = [...enquiries];
+          updated[editIndex] = formData;
+          setEnquiries(updated);
+          setEditIndex(null);
+        } else {
+          setEnquiries([...enquiries, formData]);
+        }
+
+        setFormData({ name: "", email: "", phone: "", message: "" });
+      })
+      .catch((err) => console.error(err));
+
+
+
+
+    -- it is API for insert 
+               http://localhost:3000/api/web/insert
+
+
+-- npm run dev 
+
+open link on browser and enter details in form and enter it will save in your data base 
+
+
+
+
+
